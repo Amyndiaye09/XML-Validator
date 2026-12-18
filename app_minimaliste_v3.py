@@ -157,7 +157,7 @@ st.markdown("""
         padding: 1.1rem 1.3rem;
     }
     .result-card.invalid {
-        border-left-color: var(--black);
+        border-left-color: var(--red);
     }
     .result-label {
         color: var(--blue-700) !important;
@@ -165,13 +165,13 @@ st.markdown("""
         font-weight: 600;
     }
     .result-title {
-        color: var(--black) !important;
+        color: var(--red) !important;
         font-size: 1.4rem;
         font-weight: 700;
         margin: 0.2rem 0;
     }
     .result-description {
-        color: var(--black) !important;
+        color: var(--re) !important;
         margin-bottom: 0;
     }
 
@@ -231,7 +231,7 @@ if "history" not in st.session_state:
 st.markdown("""
 <div class="app-header">
     <div class="app-eyebrow">Outil de contrôle documentaire</div>
-    <h1 class="app-title">XML Validator</h1>
+    <h1 class="app-title">Validateur XML</h1>
     <p class="app-subtitle">
         Vérifiez la conformité de vos documents XML à l'aide de différents schémas.
     </p>
@@ -256,14 +256,13 @@ with form_area:
 
     extensions = {
         "XSD": ["xsd"],
-        "DTD": ["dtd"],
         "Schematron": ["sch"],
         "Relax NG": ["rng"]
     }
 
     method = st.selectbox(
         "Méthode de validation",
-        ["XSD", "DTD", "Schematron", "Relax NG"]
+        ["XSD", "Schematron", "Relax NG"]
     )
 
     col1, col2 = st.columns(2, gap="large")
@@ -312,17 +311,6 @@ def validate_xml(xml_data, schema_data, method):
         BytesIO(xml_data),
         parser
     )
-
-    # Validation DTD
-    if method == "DTD":
-
-        schema = etree.DTD(
-            BytesIO(schema_data)
-        )
-
-        valid = schema.validate(document)
-        errors = list(schema.error_log)
-
     # Validation XSD
     elif method == "XSD":
 
