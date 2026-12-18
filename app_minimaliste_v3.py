@@ -312,7 +312,7 @@ def validate_xml(xml_data, schema_data, method):
         parser
     )
     # Validation XSD
-    elif method == "XSD":
+    if method == "XSD":
 
         schema_doc = etree.parse(
             BytesIO(schema_data),
